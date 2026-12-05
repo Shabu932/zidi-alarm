@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZidiAlarm" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#E53935</item>
+        <item name="colorPrimaryDark">#9A0007</item>
+        <item name="colorAccent">#FF5252</item>
+        <!-- v1.6: dark gradient window background for the glass UI. -->
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+    </style>
+</resources>

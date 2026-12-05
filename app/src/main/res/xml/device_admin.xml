@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.5: Device Admin policies for the uninstall lock.
+     force-lock is the minimal policy — it makes the admin real without
+     forcing any password or lock-screen change on the user. -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <force-lock />
+    </uses-policies>
+</device-admin>

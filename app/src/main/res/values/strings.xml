@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zidi Alarm</string>
+    <string name="channel_name">Zidi Alarm baj raha hai</string>
+    <string name="channel_desc">Subah ke alarm ki awaaz aur full-screen screen ke liye.</string>
+    <!-- v1.6: admin-off nag notification channel -->
+    <string name="nag_channel_name">Uninstall lock ki chetavni</string>
+    <string name="nag_channel_desc">Device admin hatne par lock dobara ON karne ki yaad dilane ke liye.</string>
+</resources>

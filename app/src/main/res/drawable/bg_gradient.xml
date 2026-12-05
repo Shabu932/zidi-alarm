@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.6.1 FIX: v1.6 me is file ka root tag galat tha — bare <gradient>.
+     Android me <gradient> sirf <shape> ke ANDAR valid hota hai; standalone
+     drawable ke roop me system ise inflate nahi kar pata aur app launch
+     hote hi crash ho jati thi (windowBackground pehle load hota hai).
+     Wahi colors/angle, bas sahi <shape> wrapper ke saath. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="135"
+        android:endColor="#0D1B3E"
+        android:centerColor="#141233"
+        android:startColor="#1B0F2E"
+        android:type="linear" />
+</shape>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.6 glassmorphism rebuild: dark gradient + glow blobs + frosted cards.
+     Saare purane view IDs same hain; naye IDs: viewBlob1/2, tvAdminNag,
+     tvMonthStatus, progressMonth, btnMonthStart, btnMonthClear. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <View
+        android:id="@+id/viewBlob1"
+        android:layout_width="340dp"
+        android:layout_height="340dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-90dp"
+        android:layout_marginEnd="-110dp"
+        android:background="@drawable/blob_red" />
+
+    <View
+        android:id="@+id/viewBlob2"
+        android:layout_width="360dp"
+        android:layout_height="360dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="-130dp"
+        android:layout_marginStart="-130dp"
+        android:background="@drawable/blob_teal" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Zidi Alarm"
+                    android:textColor="@color/glass_accent"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Roz subah tumhare set time par bajega. Ringtone ki jagah nayi Hindi voices bajengi, poori awaaz me, aur 100 steps chalne par hi band hongi. Awaaz steps ke saath kam nahi hogi. GPS se live doori bhi dikhegi, taaki pata chale tu asli me chala. Koi snooze nahi, koi band button nahi. Power button ya volume button se bhi band nahi hoga."
+                    android:textColor="@color/glass_text_dim"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Alarm status -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Status: ..."
+                    android:textColor="@color/glass_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvNextAlarm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Agla alarm: ..."
+                    android:textColor="@color/glass_text_dim"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvLastDone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Pichli baar poora hua: kabhi nahi"
+                    android:textColor="@color/glass_text_dim"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvAlarmTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Alarm time: 5:50 AM (roz)"
+                    android:textColor="@color/glass_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnChangeTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="ALARM KA TIME BADLO (APNE HISAB SE)"
+                    android:textColor="@color/glass_text" />
+
+                <Switch
+                    android:id="@+id/switchAlarm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Roz ka alarm ON"
+                    android:textColor="@color/glass_text"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <!-- 30-day target -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="30-DIN TARGET"
+                    android:textColor="@color/glass_teal"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMonthStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="30-din target: abhi shuru nahi hua"
+                    android:textColor="@color/glass_text"
+                    android:textSize="15sp" />
+
+                <ProgressBar
+                    android:id="@+id/progressMonth"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:max="30"
+                    android:progress="0"
+                    android:progressBackgroundTint="#33FFFFFF"
+                    android:progressTint="@color/glass_teal" />
+
+                <Button
+                    android:id="@+id/btnMonthStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/btn_primary"
+                    android:text="30-DIN TARGET SHURU KARO"
+                    android:textColor="@color/glass_text" />
+
+                <Button
+                    android:id="@+id/btnMonthClear"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="30 DIN POORE — LOCK KHATAM KARO"
+                    android:textColor="@color/glass_text"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Start date chuno (default aaj). Uske baad 30 din tak alarm kabhi band nahi hoga aur app uninstall nahi hogi. Lock sirf 30 din poore hone ke baad khulta hai — beech me koi exit nahi."
+                    android:textColor="@color/glass_text_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Uninstall lock -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvGuardStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Uninstall lock: check ho raha hai..."
+                    android:textColor="@color/glass_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAdminNag"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/glass_card_red"
+                    android:padding="12dp"
+                    android:text="Lock hat gaya hai!"
+                    android:textColor="@color/glass_text"
+                    android:textSize="15sp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/btnAdminLock"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/btn_primary"
+                    android:text="UNINSTALL LOCK ON KARO (TARGET TAK APP NA HATE)"
+                    android:textColor="@color/glass_text" />
+            </LinearLayout>
+
+            <!-- Test + preview -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <Button
+                    android:id="@+id/btnTest"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/btn_primary"
+                    android:text="TEST KARO (10 second me bajega, 10 steps)"
+                    android:textColor="@color/glass_text" />
+
+                <Button
+                    android:id="@+id/btnPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="TEENO NAYI VOICES SUNO (PREVIEW)"
+                    android:textColor="@color/glass_text" />
+            </LinearLayout>
+
+            <!-- Permissions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Permissions (sab OK hone chahiye, warna alarm nahi bajega)"
+                    android:textColor="@color/glass_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvPerms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Check ho raha hai..."
+                    android:textColor="@color/glass_text_dim"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnPerms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="Permissions maango / check karo"
+                    android:textColor="@color/glass_text" />
+
+                <Button
+                    android:id="@+id/btnBattery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="Battery optimization band karo"
+                    android:textColor="@color/glass_text" />
+
+                <Button
+                    android:id="@+id/btnOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/btn_glass"
+                    android:text="Doosre apps ke upar dikhane do"
+                    android:textColor="@color/glass_text" />
+            </LinearLayout>
+
+            <!-- Info -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/glass_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Raat ko sone se pehle:\n1. Phone charge par rakho.\n2. Alarm ON rakho, app ko band mat karo.\n3. Aaj raat TEST wala button zaroor dabao, taaki pata chale alarm bajta hai aur steps ginta hai.\n\nSubah alarm baje to phone haath me pakdo aur chalo. Screen par live steps dikhenge: 0 se 100 tak. 100 poore hote hi awaaz band ho jayegi.\n\nUninstall lock aur Clear Data — imaandaar baat: Android kisi bhi normal app ko Clear Data ya Uninstall se 100% rokne nahi deta. Device Admin ON ho to uninstall tab tak rukta hai jab tak admin ON hai (pehle Settings se admin hatana padta hai). Admin hat bhi jaye to alarm ka schedule ab admin se juda nahi hai — alarm phir bhi bajega, aur app har baar khulne par lock dobara ON karne ki yaad dilayegi. Clear Data ho bhi jaye to alarm ki setting Documents/ZidiAlarm wali backup file se wapas aa jati hai — bas app ek baar kholo ya phone restart karo.\n\nImaandaar baat: phone band kar diya ya app ko force stop kar diya to koi bhi alarm nahi baja sakta."
+                    android:textColor="@color/glass_text_dim"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:text="Zidi Alarm v1.6.1 • Nayi Hindi voices + 30-din target + uninstall lock + Clear Data backup • Sirf tumhare liye banaya gaya"
+                android:textColor="@color/glass_text_muted"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

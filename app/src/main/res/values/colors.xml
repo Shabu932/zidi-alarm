@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zidi_red">#D32F2F</color>
+    <color name="zidi_dark">#111111</color>
+    <color name="zidi_green">#2E7D32</color>
+    <!-- v1.6 glassmorphism palette -->
+    <color name="glass_text">#FFFFFF</color>
+    <color name="glass_text_dim">#C5CAE9</color>
+    <color name="glass_text_muted">#9FA8DA</color>
+    <color name="glass_accent">#FF5252</color>
+    <color name="glass_accent_dark">#E53935</color>
+    <color name="glass_teal">#26A69A</color>
+    <color name="glass_green">#66BB6A</color>
+    <color name="glass_amber">#FFC107</color>
+    <color name="glass_bg">#0B1026</color>
+</resources>

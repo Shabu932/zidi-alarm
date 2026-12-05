@@ -1,0 +1,25 @@
+// Top-level build file. Uses buildscript classpath (not the plugins DSL) because
+// the Gradle Plugin Portal marker artifacts are not reachable from this sandbox,
+// while google() + mavenCentral() work through the proxy. Same pattern as the
+// live-streaming native app build.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.10'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
